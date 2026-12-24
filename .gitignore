@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env*
+!.env.example
+playwright-report/
+test-results/
+test-results-ads/
+.wrangler/
+*.log
+.ads-build/

@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import Privacy from "../integrations/adsense/Privacy.astro";
+import { pages } from "../content/pages";
+import { tools } from "../config/calculators";
+export function getStaticPaths() {
+  return Object.entries(pages).map(([page, content]) => ({
+    params: { page },
+    props: { content },
+  }));
+}
+const [title, ...body] = Astro.props.content;
+---
+
+<Layout
+  title={title!}
+  description={body[0]!}
+  placement={Astro.params.page === "metoder" ? "guide" : undefined}
+>
+  <article class="wrap page article">
+    <h1>{title}</h1>
+    {body.map((p) => (
+      <p>{p}</p>
+    ))}
+    {Astro.params.page === "integritet" && <Privacy />}
+    {Astro.params.page === "metoder" &&
+      tools.map(({ slug, name: label, method, example }) => (
+        <section>
+          <h2>
+            <a href={"/kalkylatorer/" + slug + "/"}>{label}</a>
+          </h2>
+          <p>{method}</p>
+          <p>{example}</p>
+        </section>
+      ))}
+    <a class="more" href="/#verktyg">
+      Till kalkylatorerna →
+    </a>
+  </article>
+</Layout>

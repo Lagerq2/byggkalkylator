@@ -1,0 +1,8 @@
+dist
+.ads-build
+.astro
+node_modules
+package-lock.json
+test-results
+test-results-ads
+playwright-report

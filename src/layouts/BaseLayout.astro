@@ -1,0 +1,72 @@
+---
+import "@fontsource-variable/manrope";
+import "../styles/global.css";
+import "../styles/print.css";
+import Header from "../components/navigation/Header.astro";
+import Footer from "../components/navigation/Footer.astro";
+import { brand } from "../config/site";
+import AdSenseScript from "../integrations/adsense/AdSenseScript.astro";
+import AdSlot from "../integrations/adsense/AdSlot.astro";
+import { adConfig, type Placement } from "../integrations/adsense/config";
+const { title, description, placement } = Astro.props as {
+  title: string;
+  description: string;
+  placement?: Placement;
+};
+const ads = adConfig(Astro.site);
+const ad = ads.placement(placement);
+const full = title + " | " + brand;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    {ads.publisher && (
+      <meta name="google-adsense-account" content={ads.publisher} />
+    )}
+    {ad && <AdSenseScript origin={ad.origin} client={ad.client} />}
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/logo.svg" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta
+      name="google-site-verification"
+      content={import.meta.env.PUBLIC_GOOGLE_VERIFICATION}
+    />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": Astro.url.pathname === "/" ? "WebSite" : "WebPage",
+        name: full,
+        url,
+        description,
+        inLanguage: "sv-SE",
+      })}
+    />
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Till innehållet
+    </a>
+    <Header />
+    <main id="main">
+      <slot />
+      {ad?.slot && <AdSlot client={ad.client} slot={ad.slot} />}
+    </main>
+    <Footer />
+  </body>
+</html>

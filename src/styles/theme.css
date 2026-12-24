@@ -1,0 +1,26 @@
+:root {
+  --ink: #172e29;
+  --accent: #175b49;
+  --muted: #51655e;
+  --line: #d6ded8;
+  --paper: #fff;
+  --bg: #f6f8f5;
+  --hero: #e7efe8;
+  --hot: #b84019;
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    500 16px/1.6 "Manrope Variable",
+    sans-serif;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3f6f3;
+  --accent: #90e1bf;
+  --muted: #b6c8c0;
+  --line: #40544d;
+  --paper: #182923;
+  --bg: #101c18;
+  --hero: #20372e;
+  --hot: #ffa786;
+}

@@ -1,0 +1,58 @@
+---
+interface Props {
+  client: string;
+  slot: string;
+}
+const { client, slot } = Astro.props;
+---
+
+<aside data-unit class="no-print" aria-label="Annons">
+  <span>Annons</span>
+  <ins
+    class="adsbygoogle display-unit"
+    data-ad-client={client}
+    data-ad-slot={slot}
+  ></ins>
+</aside>
+<style>
+  :global(html:not([data-ads])) aside[data-unit] {
+    display: none;
+  }
+  :global(html[data-ads="pending"]) aside[data-unit] {
+    visibility: hidden;
+  }
+  aside[data-unit] {
+    text-align: center;
+    padding: 64px 0 96px;
+    clear: both;
+  }
+  aside[data-unit] span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  .display-unit {
+    display: inline-block;
+    width: 250px;
+    height: 250px;
+    vertical-align: top;
+  }
+  @media (min-width: 332px) {
+    .display-unit {
+      width: 300px;
+      height: 250px;
+    }
+  }
+  @media (min-width: 780px) {
+    .display-unit {
+      width: 728px;
+      height: 90px;
+    }
+  }
+  @media (max-width: 269px), print {
+    aside[data-unit] {
+      display: none;
+    }
+  }
+</style>

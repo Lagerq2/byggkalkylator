@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/BaseLayout.astro";
+import Timber from "../components/illustrations/Timber.astro";
+import { tools } from "../config/calculators";
+import {
+  Search,
+  ArrowUpRight,
+  ScanLine,
+  Fence,
+  Layers,
+  PanelsTopLeft,
+  Sheet,
+  PaintRoller,
+  BrickWall,
+  ArrowRight,
+} from "lucide-react";
+const icons = {
+  kapoptimering: ScanLine,
+  trall: Fence,
+  golv: Layers,
+  panel: PanelsTopLeft,
+  gips: Sheet,
+  farg: PaintRoller,
+  isolering: BrickWall,
+};
+---
+
+<Layout
+  title="Byggkalkylatorer för material och kostnad"
+  description="Sju gratis verktyg för att planera kapning, räkna på material och göra inköpslistor för ditt bygge."
+>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Gratis byggverktyg</div>
+        <h1>Räkna på ditt bygge.</h1>
+        <p>
+          Beräkna materialåtgång, minska spill och få koll på kostnaden. Direkt
+          i webbläsaren, utan konto.
+        </p>
+        <label class="search">
+          <Search size={22} />
+          <input
+            aria-label="Sök kalkylator"
+            type="search"
+            placeholder="Sök kalkylator, t.ex. trall eller golv…"
+            id="query"
+          />
+          <kbd>/</kbd>
+        </label>
+      </div>
+      <Timber />
+    </div>
+  </section>
+  <section class="wrap directory" id="verktyg">
+    <div class="toolsHead">
+      <h2>Kalkylatorer</h2>
+      <div class="filters">
+        {["Alla", ...new Set(tools.map((t) => t.category))].map((c, i) => (
+          <button aria-pressed={i === 0}>{c}</button>
+        ))}
+      </div>
+    </div>
+    <div class="cards">
+      {tools.map(({ slug, name, category, description }) => {
+        const Icon = icons[slug];
+        return (
+          <a href={"/kalkylatorer/" + slug + "/"} data-cat={category}>
+            <div>
+              <Icon size={28} />
+              {slug === "kapoptimering" && <small>Kapplan</small>}
+              <ArrowUpRight size={22} />
+            </div>
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </a>
+        );
+      })}
+    </div>
+    <p role="status" id="status"></p>
+    <h2>Från mått till inköpslista</h2>
+    <p>
+      Välj verktyg och ersätt exempelmåtten med dina egna. Resultatet uppdateras
+      direkt. Justera priset och kontrollera avrundningen innan du sparar
+      listan.
+    </p>
+    <a class="more" href="/metoder/">
+      Se metoder och räkneexempel <ArrowRight size={19} />
+    </a>
+  </section>
+</Layout>
+<script>
+  const query = document.querySelector<HTMLInputElement>("#query")!;
+  const filters = document.querySelectorAll(".filters button");
+  const normalize = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  function filter() {
+    const category = document.querySelector(
+      ".filters [aria-pressed=true]",
+    )?.textContent;
+    let count = 0;
+    for (const link of document.querySelectorAll<HTMLAnchorElement>(
+      ".cards a",
+    )) {
+      link.hidden = !!(
+        (category !== "Alla" && category !== link.dataset.cat) ||
+        !normalize(link.textContent || "").includes(
+          normalize(query.value.trim()),
+        )
+      );
+      if (!link.hidden) count++;
+    }
+    document.querySelector("#status")!.textContent = count
+      ? ""
+      : "Inga träffar. Prova ett annat sökord eller välj Alla.";
+  }
+  filters.forEach((b) =>
+    b.addEventListener("click", () => {
+      filters.forEach((el) =>
+        el.setAttribute("aria-pressed", String(el === b)),
+      );
+      filter();
+    }),
+  );
+  query.addEventListener("input", filter);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== query) {
+      e.preventDefault();
+      query.focus();
+    }
+  });
+</script>

@@ -1,0 +1,72 @@
+.calculator {
+  display: grid;
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+  gap: 20px;
+  margin-top: 30px;
+  align-items: start;
+}
+.calculator > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.calculator h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+.calculator h3 {
+  font-size: 18px;
+}
+.calculator p {
+  font-size: 14px;
+  margin: 12px 0;
+}
+.calculator label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  min-width: 0;
+  align-content: end;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr));
+  gap: 15px;
+  margin-bottom: 16px;
+}
+.calculator .error {
+  color: var(--hot);
+}
+[aria-invalid="true"] {
+  border-color: var(--hot);
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  margin: 0;
+}
+dt,
+dd {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+dd {
+  text-align: right;
+  margin-left: 10px;
+  font-weight: 800;
+}
+.jump {
+  display: none;
+}
+@media screen and (max-width: 940px) {
+  .jump {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 0;
+    font-weight: 750;
+    color: var(--accent);
+  }
+}
+#resultat {
+  scroll-margin: 20px;
+}

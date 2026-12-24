@@ -1,0 +1,48 @@
+---
+import { Moon, Sun, Menu } from "lucide-react";
+import { brand } from "../../config/site";
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="/">
+      <img src="/logo.svg" width="35" height="35" alt="" />
+      {brand}
+    </a>
+    <button
+      id="menu"
+      aria-label="Meny"
+      aria-controls="nav"
+      aria-expanded="false"
+    >
+      <Menu />
+    </button>
+    <nav id="nav">
+      <a href="/#verktyg">Kalkylatorer</a>
+      <a href="/metoder/">Beräkningsguider</a>
+      <a href="/om/">Om oss</a>
+    </nav>
+    <button id="theme" aria-label="Växla ljust och mörkt tema">
+      <Moon size={21} />
+      <Sun size={21} />
+    </button>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector("#menu")!;
+  menu.addEventListener("click", () =>
+    menu.setAttribute(
+      "aria-expanded",
+      String(menu.getAttribute("aria-expanded") !== "true"),
+    ),
+  );
+  document.querySelector("#theme")?.addEventListener("click", () => {
+    const root = document.documentElement;
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try {
+      localStorage.theme = root.dataset.theme;
+    } catch {
+      /* private browsing */
+    }
+  });
+</script>

@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/BaseLayout.astro";
+import { tools } from "../../config/calculators";
+import CuttingCalculator from "../../features/cutting/CuttingCalculator";
+import MaterialCalculator from "../../features/materials/MaterialCalculator";
+export function getStaticPaths() {
+  return tools.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+const {
+  item: { slug, name, description: desc, method, example },
+} = Astro.props;
+---
+
+<Layout title={name} description={desc} placement="calculator">
+  <div class="wrap page">
+    <a class="more no-print" href="/#verktyg">
+      ← Alla kalkylatorer
+    </a>
+    <h1>{name}</h1>
+    <p>{desc} Kontrollera exempelvärden och priser före inköp.</p>
+    <a class="jump no-print" href="#resultat">
+      Visa resultat ↓
+    </a>
+    {slug === "kapoptimering" ? (
+      <CuttingCalculator client:load />
+    ) : (
+      <MaterialCalculator client:load slug={slug} />
+    )}
+    <section class="article no-print">
+      <h2>Så räknar du</h2>
+      <p>{method}</p>
+      <h3>Räkneexempel</h3>
+      <p>{example}</p>
+      <p>
+        Resultatet bygger på dina uppgifter och verktygets antaganden. Det
+        omfattar inte konstruktionsdimensionering.
+      </p>
+      <a href="/metoder/">Alla beräkningsmetoder</a>
+      <h2>Fler kalkylatorer</h2>
+      {tools
+        .filter((t) => t.slug !== slug)
+        .map(({ slug: id, name: title }) => (
+          <a class="related" href={"/kalkylatorer/" + id + "/"}>
+            {title}
+          </a>
+        ))}
+    </section>
+  </div>
+</Layout>

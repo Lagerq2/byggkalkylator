@@ -1,0 +1,46 @@
+---
+import { adConfig } from "./config";
+const { enabled } = adConfig(Astro.site);
+---
+
+<h2>Google AdSense och cookies</h2>
+{enabled ? (
+  <>
+    <p>
+      Vi använder Google AdSense på utvalda sidor. När Googles kod hämtas för
+      att visa samtyckesmeddelandet får Google bland annat din IP-adress och
+      tekniska uppgifter om webbläsaren. Befintliga Google-cookies kan läsas.
+      Annonsförfrågningar pausas i väntan på besked från Googles
+      samtyckesplattform.
+    </p>
+    <p>
+      Google och andra leverantörer kan använda cookies och liknande
+      identifierare för att visa och mäta annonser, begränsa hur ofta de visas
+      och motverka missbruk. Med ditt samtycke kan Google och dess partner
+      anpassa annonser utifrån tidigare besök här och på andra webbplatser. Även
+      annonser utan anpassning kan använda cookies.
+    </p>
+    <p>
+      I EES, Storbritannien och Schweiz kan du godkänna, neka eller välja
+      ändamål och leverantörer i Googles meddelande. Där hittar du partnerlistan
+      och uppgifter om behandling och lagring. Du kan när som helst ändra eller
+      återkalla valet via Googles länk för integritets- och cookieinställningar
+      längst ned på en sida där meddelandet visas. Kalkylatorerna fungerar även
+      om du nekar.
+    </p>
+  </>
+) : (
+  <p>
+    AdSense är avstängt. Vi laddar inga annonsskript och sätter inga
+    annonscookies.
+  </p>
+)}
+<p>
+  <a href="https://policies.google.com/technologies/partner-sites?hl=sv">
+    Så använder Google uppgifter från partnersidor
+  </a>{" "}
+  ·{" "}
+  <a href="https://myadcenter.google.com/">
+    Hantera personliga annonser hos Google
+  </a>
+</p>

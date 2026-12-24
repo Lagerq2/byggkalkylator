@@ -1,0 +1,96 @@
+---
+interface Props {
+  origin: string;
+  client: string;
+}
+const { origin, client } = Astro.props;
+---
+
+<script is:inline data-ads-origin={origin} data-client={client}>
+  (() => {
+    const boot = document.currentScript;
+    if (
+      !boot.nonce ||
+      location.origin !== boot.dataset.adsOrigin ||
+      location.hash.startsWith("#projekt=") ||
+      document.querySelector("script[data-adsense-loader]")
+    )
+      return;
+    const root = document.documentElement;
+    root.dataset.ads = "pending";
+    // The Google CMP itself is delivered through this tag. Pause before insertion.
+    const queue = () => (window.adsbygoogle = window.adsbygoogle || []);
+    queue().pauseAdRequests = 1;
+    const script = document.createElement("script");
+    script.async = true;
+    script.crossOrigin = "anonymous";
+    script.nonce = boot.nonce;
+    script.dataset.adsenseLoader = "";
+    script.src =
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" +
+      boot.dataset.client;
+    let allowed = false;
+    let visible = false;
+    let submitted = false;
+    function submit() {
+      const unit = document.querySelector("ins.display-unit");
+      if (
+        !allowed ||
+        !visible ||
+        submitted ||
+        !unit?.offsetWidth ||
+        unit.dataset.adsbygoogleStatus
+      )
+        return;
+      submitted = true;
+      queue().push({});
+    }
+    document.addEventListener(
+      "DOMContentLoaded",
+      () => {
+        const unit = document.querySelector("ins.display-unit");
+        if (!unit) return;
+        if (!("IntersectionObserver" in window)) {
+          visible = true;
+          submit();
+          return;
+        }
+        new IntersectionObserver(
+          ([entry]) => {
+            visible = entry.isIntersecting;
+            submit();
+          },
+          { rootMargin: "400px" },
+        ).observe(unit);
+      },
+      { once: true },
+    );
+    function update(tc, ok) {
+      const final =
+        tc?.eventStatus === "tcloaded" ||
+        tc?.eventStatus === "useractioncomplete";
+      const consent =
+        tc?.gdprApplies === true &&
+        final &&
+        !!tc.tcString &&
+        tc.purpose?.consents?.[1] === true &&
+        tc.vendor?.consents?.[755] === true;
+      allowed =
+        ok === true &&
+        tc?.cmpStatus === "loaded" &&
+        (tc.gdprApplies === false || consent);
+      root.dataset.ads = allowed ? "ready" : "pending";
+      queue().pauseAdRequests = allowed ? 0 : 1;
+      submit();
+    }
+    // Fail closed on missing CMP, timeout, malformed data or blocked scripts.
+    let attempts = 0;
+    function listen() {
+      if (typeof window.__tcfapi === "function")
+        window.__tcfapi("addEventListener", 2, update);
+      else if (++attempts < 100) setTimeout(listen, 200);
+    }
+    script.onload = listen;
+    document.head.append(script);
+  })();
+</script>

@@ -1,0 +1,12 @@
+---
+import type { Product } from "./providers";
+const { product } = Astro.props as {
+  product?: Product;
+};
+---
+
+{product && product.affiliateUrl.startsWith("https://") && (
+  <a rel="sponsored nofollow" href={product.affiliateUrl}>
+    Annons · {product.name}
+  </a>
+)}

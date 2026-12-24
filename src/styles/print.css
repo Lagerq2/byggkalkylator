@@ -1,0 +1,28 @@
+@media print {
+  header,
+  footer,
+  .no-print,
+  button {
+    display: none !important;
+  }
+  .calculator {
+    display: block;
+  }
+  .wrap {
+    width: 100%;
+  }
+  .page {
+    padding: 0;
+  }
+  :root[data-theme] {
+    --ink: black;
+    --muted: #333;
+    --accent: #164735;
+    --paper: white;
+    --bg: white;
+    color-scheme: light;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+}

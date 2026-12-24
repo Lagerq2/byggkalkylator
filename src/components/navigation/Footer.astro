@@ -1,0 +1,13 @@
+---
+import { brand } from "../../config/site";
+import { pages } from "../../content/pages";
+---
+
+<footer>
+  <div class="wrap">
+    <strong>{brand}</strong>
+    {Object.entries(pages).map(([key, [label]]) => (
+      <a href={"/" + key + "/"}>{label}</a>
+    ))}
+  </div>
+</footer>

@@ -1,0 +1,82 @@
+.actions {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+
+.actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem;
+}
+
+.actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+}
+
+.actions button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.actions svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+.actions-storage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1rem 2rem;
+  border-top: 1px solid var(--line);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.actions label {
+  flex: 1 1 11rem;
+  min-width: 0;
+  color: var(--muted);
+}
+
+.actions :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.actions [hidden],
+.actions [role="status"]:empty {
+  display: none;
+}
+
+.actions [role="status"]:not(:empty) {
+  margin-top: 0.8rem;
+}
+
+.actions-status {
+  color: var(--accent);
+}
+
+@media print {
+  .actions {
+    display: none;
+  }
+}
